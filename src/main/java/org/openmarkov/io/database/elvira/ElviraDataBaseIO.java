@@ -14,8 +14,8 @@ import java.io.FileInputStream;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.io.PrintWriter;
-import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map.Entry;
 
 import org.openmarkov.core.io.database.CaseDatabase;
@@ -27,8 +27,7 @@ import org.openmarkov.core.io.database.exception.UnknownNetworkTypeException;
 import org.openmarkov.core.io.database.plugin.CaseDatabaseFormat;
 import org.openmarkov.core.model.network.NodeType;
 import org.openmarkov.core.model.network.ProbNet;
-import org.openmarkov.core.model.network.ProbNode;
-import org.openmarkov.core.model.network.State;
+import org.openmarkov.core.model.network.Variable;
 import org.openmarkov.core.model.network.VariableType;
 
 import antlr.RecognitionException;
@@ -70,7 +69,7 @@ public class ElviraDataBaseIO implements CaseDatabaseReader, CaseDatabaseWriter{
             	properties.put(property.getKey(), property.getValue().
             			toString());
             probNet.additionalProperties = properties;
-    		return new CaseDatabase(probNet, parser.getCases());
+    		return new CaseDatabase(probNet.getVariables (), parser.getCases());
     	} catch (RecognitionException e) {
 			e.printStackTrace();
     		throw new IOException("RecognitionException open DBFile: " + 
@@ -94,12 +93,7 @@ public class ElviraDataBaseIO implements CaseDatabaseReader, CaseDatabaseWriter{
      * @throws UnableToOpenDBException */
     public void save(String fileName, CaseDatabase database)
             throws IOException{
-            // InfoNet infoNet = createInfoElviraNet(probNet);
-    		HashMap<String, String> infoNet = database.getProbNet ().additionalProperties;
-            if (infoNet == null) {
-                    throw new IOException("The probNet lacks of IONet.");
-            }
-            save(fileName, infoNet, database.getCases (), database.getProbNet ());
+            save(fileName, database.getCases (), database.getVariables ());
     }
 
     /** @param fileName <code>String</code>
@@ -108,9 +102,8 @@ public class ElviraDataBaseIO implements CaseDatabaseReader, CaseDatabaseWriter{
      * @throws UnableToOpenDBException 
      * @throws UnableToCreateFile */
     public void save (String fileName,
-                      HashMap<String, String> infoNet,
                       int[][] cases,
-                      ProbNet probNet)
+                      List<Variable> variables)
         throws IOException
     {
         FileWriter writer;
@@ -119,7 +112,7 @@ public class ElviraDataBaseIO implements CaseDatabaseReader, CaseDatabaseWriter{
         out = new PrintWriter (writer);
         try
         {
-            save (out, probNet, cases);
+            save (out, variables, cases);
             out.close ();
         }
         catch (UnknownNetworkTypeException e)
@@ -133,11 +126,11 @@ public class ElviraDataBaseIO implements CaseDatabaseReader, CaseDatabaseWriter{
      * @param out <code>PrintWriter</code>
      * @param probNet <code>ProbNet</code>
      */
-    private void save (PrintWriter out, ProbNet probNet, int[][] cases)
+    private void save (PrintWriter out, List<Variable> variables, int[][] cases)
         throws UnknownNetworkTypeException
     {
-        writePreamble (out, probNet.additionalProperties, cases.length);
-        writeNodes (out, probNet);
+        writePreamble (out, new HashMap<String, String> (), cases.length);
+        writeVariables (out, variables);
         writeRelation (out, cases);
     }
 
@@ -264,24 +257,22 @@ public class ElviraDataBaseIO implements CaseDatabaseReader, CaseDatabaseWriter{
 
     /** @param out <code>PrintWriter</code>
 	 * @param infoNet <code>InfoNet</code> */
-    private static void writeNodes (PrintWriter out, ProbNet probNet)
+    private static void writeVariables (PrintWriter out, List<Variable> variables)
     {
 		// write coment
 		out.println("// Variables");
 		out.println();
 
-		// write nodes
-		ArrayList<ProbNode> probNodes = probNet.getProbNodes();
-		for (ProbNode probNode : probNodes) {
-            if(probNode.getVariable().getName().contains(" ")){
-                out.print("node \"" + probNode.getVariable().getName() + "\"(");
+		// write variables
+		for (Variable variable: variables) {
+            if(variable.getName().contains(" ")){
+                out.print("node \"" + variable.getName() + "\"(");
             }
             else {
-            	out.print("node " + probNode.getVariable().getName() + "(");
+            	out.print("node " + variable.getName() + "(");
             }
 
-			VariableType variableKind = 
-				probNode.getVariable().getVariableType();
+			VariableType variableKind = variable.getVariableType();
 			switch (variableKind) {
 			case FINITE_STATES: {
 				out.print("finite-states");
@@ -299,35 +290,11 @@ public class ElviraDataBaseIO implements CaseDatabaseReader, CaseDatabaseWriter{
 
 			out.println(") {");
 
-			// write title
-			String title = probNode.additionalProperties.get("Title");
-			if (title != null) {
-				out.print("title = ");
-				out.print('"');
-				out.print(title);
-				out.print('"');
-				out.println(';');
-			}
-
-			// write comment
-			String comment = probNode.additionalProperties.get("Comment");
-			if (comment != null) {
-				out.print("comment = ");
-				out.print('"');
-				out.print(comment);
-				out.print('"');
-				out.println(';');
-			}
-
 			// write kind of node
-			NodeType nodeType = probNode.getNodeType();
-			String nodeKindName = nodeType.name().toString();
-			nodeKindName.toLowerCase();
-			out.println("kind-of-node = " + nodeKindName.toLowerCase() + ";");
+			out.println("kind-of-node = chance;");
 
 			// write kind of variable
-			variableKind =
-				probNode.getVariable().getVariableType();
+			variableKind = variable.getVariableType();
 			out.print("type-of-variable = ");
 			switch (variableKind) {
 			case FINITE_STATES: {
@@ -344,82 +311,6 @@ public class ElviraDataBaseIO implements CaseDatabaseReader, CaseDatabaseWriter{
 			}
 			}
 			out.println(';');
-
-			// write posX
-			Integer coordinateX = (probNode.additionalProperties.
-					get("CoordinateX")!= null)? Integer.parseInt(probNode.additionalProperties.get("CoordinateX")): Math.round((float)probNode.getNode().getCoordinateX());
-			out.println("pos_x =" + coordinateX.toString() + ";");
-
-			// write posY
-			Integer coordinateY = (probNode.additionalProperties.
-					get("CoordinateY")!= null)? Integer.parseInt(probNode.additionalProperties.
-						get("CoordinateY")): Math.round((float)probNode.getNode().getCoordinateY());;
-			out.println("pos_y =" + coordinateY.toString() + ";");
-
-			// write node relevance
-			Double relevance = probNode.getRelevance();
-			if ((relevance != null) && (relevance.doubleValue() >
-					Double.MIN_VALUE)) {
-				out.println("relevance = " + relevance.toString() + ";");
-			}
-
-			// write purpose node
-			String purpose = (String)probNode.additionalProperties.
-				get("Purpose");
-			if (purpose != null) {
-				out.print("purpose = ");
-				out.print('"');
-				out.print(purpose);
-				out.print('"');
-				out.println(';');
-			}
-
-			// write number of states
-			if (variableKind != VariableType.NUMERIC) { 
-				boolean defaultStates = false;
-				if ((probNode.additionalProperties.get("UseDefaultStates") 
-						!= null)
-					  && probNode.additionalProperties.get("UseDefaultStates").
-					  	equals("true")) {
-					defaultStates = true;
-					out.print("//");
-				}
-				out.println("num-states = " + probNode.getVariable().
-						getNumStates() + ";");
-				if (!defaultStates) { // print states
-					State[] states = probNode.getVariable().getStates();
-					out.print("states = (");
-					for (int i = 0; i < states.length - 1; i++) {
-						if (isInteger(states[i].getName())) {
-							out.print(states[i] + " ");
-						} else {
-							out.print('"' + states[i].getName() + '"' + " ");
-						}
-					}
-					if (isInteger(states[states.length - 1].getName())) {
-						out.println(states[states.length - 1] + ");");
-					} else {
-						out.println('"' + states[states.length - 1].getName() + 
-								'"' + ");");
-					}
-				}
-			} else {
-				String min = probNode.additionalProperties.get("Min").
-					toString();
-				if (min != null) {
-					out.println("min = " + min + ";");
-				}
-				String max = probNode.additionalProperties.get("Max").
-					toString();
-				if (max != null) {
-					out.println("max = " + max + ";");
-				}
-				String precision =
-					probNode.additionalProperties.get("Precision").toString();
-				if (precision != null) {
-					out.println("precision = " + precision + ";");
-				}
-			}
 
 			// end of node
 			out.println('}');
