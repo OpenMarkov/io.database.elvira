@@ -165,7 +165,7 @@ public class ElviraDataBaseIO implements CaseDatabaseReader, CaseDatabaseWriter{
 
             out.println("number-of-cases = " + numCases + ";");
 
-            // adittionalProperties bnet comment
+            // additionalProperties bnet comment
             out.println("//		 Network Properties");
             out.println();
 
