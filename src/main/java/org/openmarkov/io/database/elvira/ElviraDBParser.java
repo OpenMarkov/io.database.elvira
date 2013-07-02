@@ -92,7 +92,7 @@ public class ElviraDBParser extends antlr.LLkParser       implements ElviraDBLex
 		}
 		ProbNode probNode = null;
 		try {
-			probNode = probNet.addVariable(fsVariable, nodeType);
+			probNode = probNet.addProbNode(fsVariable, nodeType);
 			/* Copy additionalProperties */
 			for (Entry<String, Object> property : infoNode.entrySet())
             	properties.put(property.getKey(), property.getValue().toString());
