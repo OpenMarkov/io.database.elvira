@@ -4,7 +4,7 @@
     import org.apache.log4j.Logger;
 	import org.openmarkov.core.model.network.NodeType;
 	import org.openmarkov.core.model.network.ProbNet;
-	import org.openmarkov.core.model.network.ProbNode;
+	import org.openmarkov.core.model.network.Node;
 	import org.openmarkov.core.model.network.State;
 	import org.openmarkov.core.model.network.Variable;
 	import org.openmarkov.core.model.network.type.BayesianNetworkType;
@@ -79,7 +79,7 @@ public class ElviraDBParser extends antlr.LLkParser       implements ElviraDBLex
 	}
 	
     /** Adds a <code>ProbNode</code> to the <code>ProbNet</code>. */
-	public ProbNode addProbNode(HashMap<String, Object> infoNode, State[] states,
+	public Node addProbNode(HashMap<String, Object> infoNode, State[] states,
 			NodeType nodeType, String nodeName) {
 
 		Variable fsVariable = null;
@@ -90,9 +90,9 @@ public class ElviraDBParser extends antlr.LLkParser       implements ElviraDBLex
 		if (states.length != 0) {
 			fsVariable = new Variable(nodeName, states);
 		}
-		ProbNode probNode = null;
+		Node probNode = null;
 		try {
-			probNode = probNet.addProbNode(fsVariable, nodeType);
+			probNode = probNet.addNode(fsVariable, nodeType);
 			/* Copy additionalProperties */
 			for (Entry<String, Object> property : infoNode.entrySet())
             	properties.put(property.getKey(), property.getValue().toString());
@@ -1393,7 +1393,7 @@ public ElviraDBParser(ParserSharedInputState state) {
 						states[i] = new State(state);
 						i++;
 					} 
-					ProbNode probNode =
+					Node probNode =
 						addProbNode(infoNode, states, (NodeType)infoNode.get("NodeType"),
 							 id.getText());
 					infoNode.put("ProbNode", probNode);
@@ -1498,7 +1498,7 @@ public ElviraDBParser(ParserSharedInputState state) {
 						states[i] = new State(state);
 						i++;
 					} 
-					ProbNode probNode =
+					Node probNode =
 						addProbNode(infoNode, states, (NodeType)infoNode.get("NodeType"),
 							 id3.getText());
 					infoNode.put("ProbNode", probNode);
@@ -1604,7 +1604,7 @@ public ElviraDBParser(ParserSharedInputState state) {
 						states[i] = new State(state);
 						i++;
 					} 
-					ProbNode probNode =
+					Node probNode =
 						addProbNode(infoNode, states, (NodeType)infoNode.get("NodeType"),
 							 id2.getText());
 					infoNode.put("ProbNode", probNode);
@@ -1711,7 +1711,7 @@ public ElviraDBParser(ParserSharedInputState state) {
 						states[i] = new State(state);
 						i++;
 					} 
-					ProbNode probNode =
+					Node probNode =
 						addProbNode(infoNode, states, (NodeType)infoNode.get("NodeType"),
 							 id4.getText());
 					infoNode.put("ProbNode", probNode);
