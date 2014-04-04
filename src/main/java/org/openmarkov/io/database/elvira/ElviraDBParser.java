@@ -1,36 +1,30 @@
 // $ANTLR : "elviraDB.g" -> "ElviraDBParser.java"$
 
     package org.openmarkov.io.database.elvira;
-    import org.apache.log4j.Logger;
-	import org.openmarkov.core.model.network.NodeType;
-	import org.openmarkov.core.model.network.ProbNet;
-	import org.openmarkov.core.model.network.Node;
-	import org.openmarkov.core.model.network.State;
-	import org.openmarkov.core.model.network.Variable;
-	import org.openmarkov.core.model.network.type.BayesianNetworkType;
-	import org.openmarkov.core.model.network.VariableType;
-    import java.util.*;
-    import java.lang.Integer;
-    import java.util.Map.Entry;
+    import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map.Entry;
 
-import antlr.TokenBuffer;
-import antlr.TokenStreamException;
-import antlr.TokenStreamIOException;
-import antlr.ANTLRException;
-import antlr.LLkParser;
-import antlr.Token;
-import antlr.TokenStream;
-import antlr.RecognitionException;
-import antlr.NoViableAltException;
-import antlr.MismatchedTokenException;
-import antlr.SemanticException;
-import antlr.ParserSharedInputState;
-import antlr.collections.impl.BitSet;
-import antlr.collections.AST;
-import java.util.Hashtable;
+import org.apache.log4j.Logger;
+import org.openmarkov.core.model.network.Node;
+import org.openmarkov.core.model.network.NodeType;
+import org.openmarkov.core.model.network.ProbNet;
+import org.openmarkov.core.model.network.State;
+import org.openmarkov.core.model.network.Variable;
+import org.openmarkov.core.model.network.VariableType;
+import org.openmarkov.core.model.network.type.BayesianNetworkType;
+
 import antlr.ASTFactory;
 import antlr.ASTPair;
-import antlr.collections.impl.ASTArray;
+import antlr.NoViableAltException;
+import antlr.ParserSharedInputState;
+import antlr.RecognitionException;
+import antlr.Token;
+import antlr.TokenBuffer;
+import antlr.TokenStream;
+import antlr.TokenStreamException;
+import antlr.collections.AST;
+import antlr.collections.impl.BitSet;
 
 public class ElviraDBParser extends antlr.LLkParser       implements ElviraDBLexerTokenTypes
  {
@@ -78,8 +72,8 @@ public class ElviraDBParser extends antlr.LLkParser       implements ElviraDBLex
 		return cases;
 	}
 	
-    /** Adds a <code>ProbNode</code> to the <code>ProbNet</code>. */
-	public Node addProbNode(HashMap<String, Object> infoNode, State[] states,
+    /** Adds a <code>Node</code> to the <code>ProbNet</code>. */
+	public Node addNode(HashMap<String, Object> infoNode, State[] states,
 			NodeType nodeType, String nodeName) {
 
 		Variable fsVariable = null;
@@ -90,18 +84,18 @@ public class ElviraDBParser extends antlr.LLkParser       implements ElviraDBLex
 		if (states.length != 0) {
 			fsVariable = new Variable(nodeName, states);
 		}
-		Node probNode = null;
+		Node node = null;
 		try {
-			probNode = probNet.addNode(fsVariable, nodeType);
+			node = probNet.addNode(fsVariable, nodeType);
 			/* Copy additionalProperties */
 			for (Entry<String, Object> property : infoNode.entrySet())
             	properties.put(property.getKey(), property.getValue().toString());
-			probNode.additionalProperties = properties;
+			node.additionalProperties = properties;
 		} catch (Exception e) {
 			System.err.println(e.getMessage());
 			e.printStackTrace();
 		}
-		return probNode;
+		return node;
 	}
 
 protected ElviraDBParser(TokenBuffer tokenBuf, int k) {
@@ -963,9 +957,9 @@ public ElviraDBParser(ParserSharedInputState state) {
 				// 1. Use theVariables to create an ArrayList<Variable>
 			ArrayList<Variable> auxFSVariables = new ArrayList<Variable>();
 			for (int i=theVariables.length -1; i >= 0 ; i--) {
-			ProbNode probNode = probNet.getNode(theVariables[i]);
-			Variable fsVariable = probNode.getVariable();
-			if (probNode.getNodeType() == NodeType.UTILITY) {
+			Node node = probNet.getNode(theVariables[i]);
+			Variable fsVariable = node.getVariable();
+			if (node.getNodeType() == NodeType.UTILITY) {
 				continue;
 			}
 			auxFSVariables.add(fsVariable);
@@ -973,15 +967,15 @@ public ElviraDBParser(ParserSharedInputState state) {
 			try {// 2. Create the TablePotential
 				TablePotential tablePotential =
 				new TablePotential(auxFSVariables, theTable);
-			// 3. Reorder the potential in the Carmen mode
-			tablePotential = IOOperations.elvira2CarmenPotential(tablePotential);
+			// 3. Reorder the potential in the OpenMarkov mode
+			tablePotential = IOOperations.elvira2OpenMarkovPotential(tablePotential);
 			tablePotential.setUtility(utilityPotential);
 			// 4. Inserts potential in the first node (position 0)
 			probNet.addPotential(tablePotential);
 			} catch (Exception e) {
 				e.printStackTrace();
 				    if (messagesImportance >= logFile.importanceThreshold) {
-				    	logFile.debug("Problems translating elvira potentials to carmen " 
+				    	logFile.debug("Problems translating elvira potentials to OpenMarkov " 
 				    	    + "potentials");
 				    }
 			}
@@ -1393,10 +1387,10 @@ public ElviraDBParser(ParserSharedInputState state) {
 						states[i] = new State(state);
 						i++;
 					} 
-					Node probNode =
-						addProbNode(infoNode, states, (NodeType)infoNode.get("NodeType"),
+					Node node =
+						addNode(infoNode, states, (NodeType)infoNode.get("NodeType"),
 							 id.getText());
-					infoNode.put("ProbNode", probNode);
+					infoNode.put("ProbNode", node);
 					infoNode.put("Name", id.getText());
 				
 				logFile.debug(n.getText() + ": " + id.getText());
@@ -1417,7 +1411,7 @@ public ElviraDBParser(ParserSharedInputState state) {
 					HashMap <String,String> properties = new HashMap<String, String>();
 					for (Entry<String, Object> property : infoNode.entrySet())
 					properties.put(property.getKey(), property.getValue().toString());
-						probNode.additionalProperties = properties;	
+						node.additionalProperties = properties;	
 				
 				
 				node_AST = (AST)currentAST.root;
@@ -1498,10 +1492,10 @@ public ElviraDBParser(ParserSharedInputState state) {
 						states[i] = new State(state);
 						i++;
 					} 
-					Node probNode =
-						addProbNode(infoNode, states, (NodeType)infoNode.get("NodeType"),
+					Node node =
+						addNode(infoNode, states, (NodeType)infoNode.get("NodeType"),
 							 id3.getText());
-					infoNode.put("ProbNode", probNode);
+					infoNode.put("ProbNode", node);
 					infoNode.put("Name", id3.getText());
 				
 				logFile.debug(n3.getText() + ": " + id3.getText());
@@ -1519,7 +1513,7 @@ public ElviraDBParser(ParserSharedInputState state) {
 					HashMap <String,String> properties = new HashMap<String, String>();
 					for (Entry<String, Object> property : infoNode.entrySet())
 					properties.put(property.getKey(), property.getValue().toString());
-						probNode.additionalProperties = properties;	
+						node.additionalProperties = properties;	
 				
 				
 				node_AST = (AST)currentAST.root;
@@ -1604,10 +1598,10 @@ public ElviraDBParser(ParserSharedInputState state) {
 						states[i] = new State(state);
 						i++;
 					} 
-					Node probNode =
-						addProbNode(infoNode, states, (NodeType)infoNode.get("NodeType"),
+					Node node =
+						addNode(infoNode, states, (NodeType)infoNode.get("NodeType"),
 							 id2.getText());
-					infoNode.put("ProbNode", probNode);
+					infoNode.put("ProbNode", node);
 					infoNode.put("Name", id2.getText());
 				
 				logFile.debug(n2.getText()+": " + v.getText() + id2.getText());
@@ -1626,7 +1620,7 @@ public ElviraDBParser(ParserSharedInputState state) {
 					HashMap <String,String> properties = new HashMap<String, String>();
 					for (Entry<String, Object> property : infoNode.entrySet())
 					properties.put(property.getKey(), property.getValue().toString());
-						probNode.additionalProperties = properties;	
+						node.additionalProperties = properties;	
 					
 				
 				node_AST = (AST)currentAST.root;
@@ -1711,10 +1705,10 @@ public ElviraDBParser(ParserSharedInputState state) {
 						states[i] = new State(state);
 						i++;
 					} 
-					Node probNode =
-						addProbNode(infoNode, states, (NodeType)infoNode.get("NodeType"),
+					Node node =
+						addNode(infoNode, states, (NodeType)infoNode.get("NodeType"),
 							 id4.getText());
-					infoNode.put("ProbNode", probNode);
+					infoNode.put("ProbNode", node);
 					infoNode.put("Name", id4.getText());
 				
 				logFile.debug(n4.getText()+": "+ v4.getText() + id4.getText());
@@ -1733,7 +1727,7 @@ public ElviraDBParser(ParserSharedInputState state) {
 					HashMap <String,String> properties = new HashMap<String, String>();
 					for (Entry<String, Object> property : infoNode.entrySet())
 					properties.put(property.getKey(), property.getValue().toString());
-						probNode.additionalProperties = properties;	
+						node.additionalProperties = properties;	
 				
 				
 				node_AST = (AST)currentAST.root;
