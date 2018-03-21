@@ -85,8 +85,7 @@ public class ElviraDataBaseIO implements CaseDatabaseReader, CaseDatabaseWriter{
     
     /** @param fileName We suppose that this <code>String</code> contains also
      *   the path
-     * @param probNet <code>ProbNet</code>
-     * @param cases <code>int[][]</code>
+     * @param database <code>int[][]</code>
      * @throws UnableToCreateFile 
      * @throws UnableToOpenDBException */
     public void save(String fileName, CaseDatabase database)
@@ -95,7 +94,7 @@ public class ElviraDataBaseIO implements CaseDatabaseReader, CaseDatabaseWriter{
     }
 
     /** @param fileName <code>String</code>
-     * @param infoNet <code>HashMap</code> 
+     * @param variables
      * @param cases <code>int[][]</code>
      * @throws UnableToOpenDBException 
      * @throws UnableToCreateFile */
@@ -122,7 +121,8 @@ public class ElviraDataBaseIO implements CaseDatabaseReader, CaseDatabaseWriter{
     /**
      * This method writes the <code>BayesNet</code> in a file
      * @param out <code>PrintWriter</code>
-     * @param probNet <code>ProbNet</code>
+     * @param variables
+	 * @param cases
      */
     private void save (PrintWriter out, List<Variable> variables, int[][] cases)
         throws UnknownNetworkTypeException
@@ -254,7 +254,8 @@ public class ElviraDataBaseIO implements CaseDatabaseReader, CaseDatabaseWriter{
     }
 
     /** @param out <code>PrintWriter</code>
-	 * @param infoNet <code>InfoNet</code> */
+	 * @param variables
+	 * */
     private static void writeVariables (PrintWriter out, List<Variable> variables)
     {
 		// write coment
