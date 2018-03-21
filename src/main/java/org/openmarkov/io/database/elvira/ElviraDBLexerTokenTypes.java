@@ -7,18 +7,7 @@
 
 // $ANTLR : "elviraDB.g" -> "ElviraDBParser.java"$
 
-    package org.openmarkov.io.database.elvira;
-    import org.apache.log4j.Logger;
-	import org.openmarkov.core.model.network.NodeType;
-	import org.openmarkov.core.model.network.ProbNet;
-	import org.openmarkov.core.model.network.Node;
-	import org.openmarkov.core.model.network.State;
-	import org.openmarkov.core.model.network.Variable;
-	import org.openmarkov.core.model.network.type.BayesianNetworkType;
-	import org.openmarkov.core.model.network.VariableType;
-    import java.util.*;
-    import java.lang.Integer;
-    import java.util.Map.Entry;
+package org.openmarkov.io.database.elvira;
 
 public interface ElviraDBLexerTokenTypes {
 	int EOF = 1;
