@@ -201,10 +201,10 @@ options {
 		ProbNode probNode = null;
 		try {
 			probNode = probNet.addVariable(fsVariable, nodeType);
-			/* Copy additionalProperties */
+			/* Copy properties */
 			for (Entry<String, Object> property : infoNode.entrySet())
             	properties.put(property.getKey(), property.getValue().toString());
-			probNode.additionalProperties = properties;
+			probNode.properties = properties;
 		} catch (Exception e) {
 			System.err.println(e.getMessage());
 			e.printStackTrace();
@@ -399,7 +399,7 @@ node { HashMap<String, Object> infoNode = null;}:
 	HashMap <String,String> properties = new HashMap<String, String>();
 	for (Entry<String, Object> property : infoNode.entrySet())
         	properties.put(property.getKey(), property.getValue().toString());
-		probNode.additionalProperties = properties;	
+		probNode.properties = properties;
 
 } | n3:NODE! id3:STRING ((LEFTP! (kindstate!)? RIGHTP!)?
          LEFTB! infoNode = b3:bodynode RIGHTB!)? {
@@ -432,7 +432,7 @@ node { HashMap<String, Object> infoNode = null;}:
 	HashMap <String,String> properties = new HashMap<String, String>();
 	for (Entry<String, Object> property : infoNode.entrySet())
         	properties.put(property.getKey(), property.getValue().toString());
-		probNode.additionalProperties = properties;	
+		probNode.properties = properties;
 
 } | n2:NODE! v:VARIABLE id2:IDENT ((LEFTP! (kindstate!)? RIGHTP!)?
          LEFTB! infoNode = b2:bodynode RIGHTB!)? {
@@ -466,7 +466,7 @@ node { HashMap<String, Object> infoNode = null;}:
 	HashMap <String,String> properties = new HashMap<String, String>();
 	for (Entry<String, Object> property : infoNode.entrySet())
         	properties.put(property.getKey(), property.getValue().toString());
-		probNode.additionalProperties = properties;	
+		probNode.properties = properties;
 	
 } | n4:NODE! v4:VARIABLE id4:STRING ((LEFTP! (kindstate!)? RIGHTP!)?
          LEFTB! infoNode = b4:bodynode RIGHTB!)? {
@@ -500,7 +500,7 @@ node { HashMap<String, Object> infoNode = null;}:
 	HashMap <String,String> properties = new HashMap<String, String>();
 	for (Entry<String, Object> property : infoNode.entrySet())
         	properties.put(property.getKey(), property.getValue().toString());
-		probNode.additionalProperties = properties;	
+		probNode.properties = properties;
 
 };
 
