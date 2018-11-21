@@ -213,8 +213,6 @@ public class ElviraDBParser extends antlr.LLkParser implements ElviraDBLexerToke
 		return data;
 	}
 
-	;
-
 	private static final long[] mk_tokenSet_15() {
 		long[] data = { 65536L, 0L };
 		return data;
