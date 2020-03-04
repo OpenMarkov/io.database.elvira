@@ -161,7 +161,7 @@ import java.util.Map.Entry;
 	 * @param fileName <code>String</code> with the name of the
 	 *                 file where the network is saved.
 	 * @return <code>int[][]</code> matrix with the cases in the database.
-	 * @throws Exception if the file does not exist or the file format is not
+	 * @throws IOException if the file does not exist or the file format is not
 	 *                   correct.
 	 */
 	public CaseDatabase load(String fileName) throws IOException {
@@ -196,8 +196,7 @@ import java.util.Map.Entry;
 	 * @param fileName We suppose that this <code>String</code> contains also
 	 *                 the path
 	 * @param database <code>int[][]</code>
-	 * @throws UnableToCreateFile
-	 * @throws UnableToOpenDBException
+	 * @throws IOException IOException
 	 */
 	public void save(String fileName, CaseDatabase database) throws IOException {
 		save(fileName, database.getCases(), database.getVariables());
@@ -205,12 +204,12 @@ import java.util.Map.Entry;
 
 	/**
 	 * @param fileName  <code>String</code>
-	 * @param variables
+	 * @param variables variables
 	 * @param cases     <code>int[][]</code>
-	 * @throws UnableToOpenDBException
-	 * @throws UnableToCreateFile
+	 * @throws IOException IOException
 	 */
-	public void save(String fileName, int[][] cases, List<Variable> variables) throws IOException {
+	public void save(String fileName, int[][] cases, List<Variable> variables)
+			throws IOException {
 		FileWriter writer;
 		PrintWriter out;
 		writer = new FileWriter(fileName);
