@@ -25,6 +25,7 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.io.PrintWriter;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map.Entry;
 
@@ -167,7 +168,7 @@ import java.util.Map.Entry;
 	public CaseDatabase load(String fileName) throws IOException {
 		ElviraDBParser parser;
 		FileInputStream fileStream = null;
-		HashMap<String, String> properties = new HashMap<String, String>();
+		LinkedHashMap<String, String> properties = new LinkedHashMap<String, String>();
 
 		try {
 			fileStream = new FileInputStream(fileName);

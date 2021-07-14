@@ -32,6 +32,7 @@ import org.openmarkov.core.model.network.type.BayesianNetworkType;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.Map.Entry;
 
 public class ElviraDBParser extends antlr.LLkParser implements ElviraDBLexerTokenTypes {
@@ -309,7 +310,7 @@ public class ElviraDBParser extends antlr.LLkParser implements ElviraDBLexerToke
 		Variable fsVariable = null;
 		String statesSource;
 		int numStates;
-		HashMap<String, String> properties = new HashMap<String, String>();
+		LinkedHashMap<String, String> properties = new LinkedHashMap<String, String>();
 
 		if (states.length != 0) {
 			fsVariable = new Variable(nodeName, states);
@@ -1528,7 +1529,7 @@ public class ElviraDBParser extends antlr.LLkParser implements ElviraDBLexerToke
 					logFile.debug(". Num states: " + defaultStates.length);
 				}
 				//    fsVariables.add(fsVariable);
-				HashMap<String, String> properties = new HashMap<String, String>();
+				LinkedHashMap<String, String> properties = new LinkedHashMap<String, String>();
 				for (Entry<String, Object> property : infoNode.entrySet())
 					properties.put(property.getKey(), property.getValue().toString());
 				node.additionalProperties = properties;
@@ -1615,7 +1616,7 @@ public class ElviraDBParser extends antlr.LLkParser implements ElviraDBLexerToke
 					logFile.debug(". Num states: " + defaultStates.length);
 				}
 				//    fsVariables.add(fsVariable);
-				HashMap<String, String> properties = new HashMap<String, String>();
+				LinkedHashMap<String, String> properties = new LinkedHashMap<String, String>();
 				for (Entry<String, Object> property : infoNode.entrySet())
 					properties.put(property.getKey(), property.getValue().toString());
 				node.additionalProperties = properties;
@@ -1707,7 +1708,7 @@ public class ElviraDBParser extends antlr.LLkParser implements ElviraDBLexerToke
 					logFile.debug(". Num states: " + defaultStates.length);
 				}
 				//    fsVariables.add(fsVariable);
-				HashMap<String, String> properties = new HashMap<String, String>();
+				LinkedHashMap<String, String> properties = new LinkedHashMap<String, String>();
 				for (Entry<String, Object> property : infoNode.entrySet())
 					properties.put(property.getKey(), property.getValue().toString());
 				node.additionalProperties = properties;
@@ -1799,7 +1800,7 @@ public class ElviraDBParser extends antlr.LLkParser implements ElviraDBLexerToke
 					logFile.debug(". Num states: " + defaultStates.length);
 				}
 				//    fsVariables.add(fsVariable);
-				HashMap<String, String> properties = new HashMap<String, String>();
+				LinkedHashMap<String, String> properties = new LinkedHashMap<String, String>();
 				for (Entry<String, Object> property : infoNode.entrySet())
 					properties.put(property.getKey(), property.getValue().toString());
 				node.additionalProperties = properties;
