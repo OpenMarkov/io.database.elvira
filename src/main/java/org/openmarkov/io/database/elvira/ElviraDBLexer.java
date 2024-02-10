@@ -9,8 +9,8 @@
 
 package org.openmarkov.io.database.elvira;
 
-import antlr.ByteBuffer;
-import antlr.CharBuffer;
+import org.antlr.v4.runtime.*;
+/*import antlr.CharBuffer;
 import antlr.CharStreamException;
 import antlr.CharStreamIOException;
 import antlr.InputBuffer;
@@ -22,7 +22,9 @@ import antlr.TokenStream;
 import antlr.TokenStreamException;
 import antlr.TokenStreamIOException;
 import antlr.TokenStreamRecognitionException;
-import antlr.collections.impl.BitSet;
+import antlr.collections.impl.BitSet;*/
+
+import java.util.BitSet;
 
 import java.io.InputStream;
 import java.io.Reader;
@@ -1800,7 +1802,7 @@ public class ElviraDBLexer extends antlr.CharScanner implements ElviraDBLexerTok
 	}
 
 	public final void mCASES(boolean _createToken)
-			throws RecognitionException, CharStreamException, TokenStreamException {
+			throws RecognitionException {
 		int _ttype;
 		Token _token = null;
 		int _begin = text.length();
