@@ -7,7 +7,9 @@
 
 package org.openmarkov.io.database.elvira;
 
-import org.antlr.v4.runtime.RecognitionException;
+import antlr.RecognitionException;
+import antlr.TokenStreamException;
+//import org.antlr.v4.runtime.RecognitionException;
 //import antlr.TokenStreamException;
 import org.openmarkov.core.io.database.CaseDatabase;
 import org.openmarkov.core.io.database.CaseDatabaseReader;

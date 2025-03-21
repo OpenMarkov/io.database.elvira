@@ -9,7 +9,7 @@
 
 package org.openmarkov.io.database.elvira;
 
-import antlr
+//import antlr;
 
 import antlr.ASTFactory;
 import antlr.ASTPair;

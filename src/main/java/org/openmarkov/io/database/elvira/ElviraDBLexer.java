@@ -9,22 +9,12 @@
 
 package org.openmarkov.io.database.elvira;
 
-import org.antlr.v4.runtime.*;
-/*import antlr.CharBuffer;
-import antlr.CharStreamException;
-import antlr.CharStreamIOException;
-import antlr.InputBuffer;
-import antlr.LexerSharedInputState;
-import antlr.NoViableAltForCharException;
+import antlr.*;
 import antlr.RecognitionException;
 import antlr.Token;
 import antlr.TokenStream;
-import antlr.TokenStreamException;
-import antlr.TokenStreamIOException;
-import antlr.TokenStreamRecognitionException;
-import antlr.collections.impl.BitSet;*/
 
-import java.util.BitSet;
+import antlr.collections.impl.BitSet;
 
 import java.io.InputStream;
 import java.io.Reader;
@@ -1808,9 +1798,14 @@ public class ElviraDBLexer extends antlr.CharScanner implements ElviraDBLexerTok
 		int _begin = text.length();
 		_ttype = CASES;
 		int _saveIndex;
-
-		match("cases");
-		if (_createToken && _token == null && _ttype != Token.SKIP) {
+        
+        try {
+            match("cases");
+        } catch (CharStreamException e) {
+			//TODO: How to handle this exception, which wasn't originally used when using antlr-v4-runtime
+            throw new RuntimeException(e);
+        }
+        if (_createToken && _token == null && _ttype != Token.SKIP) {
 			_token = makeToken(_ttype);
 			_token.setText(new String(text.getBuffer(), _begin, text.length() - _begin));
 		}
