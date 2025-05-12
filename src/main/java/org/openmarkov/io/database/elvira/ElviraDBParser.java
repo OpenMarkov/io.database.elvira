@@ -2198,10 +2198,10 @@ public class ElviraDBParser extends antlr.LLkParser implements ElviraDBLexerToke
 				if (statesVar == null) {
 					statesVar = defaultStates;
 					infoNode.put("NodeStates", statesVar);
-					infoNode.put("UseDefaultStates", new Boolean(true));
+					infoNode.put("UseDefaultStates", Boolean.TRUE);
 				} else {
 					infoNode.put("NodeStates", statesVar);
-					infoNode.put("UseDefaultStates", new Boolean(false));
+					infoNode.put("UseDefaultStates", Boolean.FALSE);
 				}
 			}
 
