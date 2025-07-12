@@ -217,12 +217,8 @@ import java.util.Map.Entry;
 		PrintWriter out;
 		writer = new FileWriter(fileName);
 		out = new PrintWriter(writer);
-		try {
-			save(out, variables, cases);
-			out.close();
-		} catch (UnknownNetworkTypeException e) {
-			e.printStackTrace();
-		}
+		save(out, variables, cases);
+		out.close();
 	}
 
 	/**
@@ -232,7 +228,7 @@ import java.util.Map.Entry;
 	 * @param variables
 	 * @param cases
 	 */
-	private void save(PrintWriter out, List<Variable> variables, int[][] cases) throws UnknownNetworkTypeException {
+	private void save(PrintWriter out, List<Variable> variables, int[][] cases) {
 		writePreamble(out, new HashMap<String, String>(), cases.length);
 		writeVariables(out, variables);
 		writeRelation(out, cases);
@@ -241,10 +237,8 @@ import java.util.Map.Entry;
 	/**
 	 * @param out     <code>PrintWriter</code>
 	 * @param infoNet <code>HashMap</code>
-	 * @throws UnknownNetworkTypeException
 	 */
-	private void writePreamble(PrintWriter out, HashMap<String, String> infoNet, int numCases)
-			throws UnknownNetworkTypeException {
+	private void writePreamble(PrintWriter out, HashMap<String, String> infoNet, int numCases) {
 		// preamble comment
 		out.println("//	   Network");
 		out.println("//	   Elvira format");
