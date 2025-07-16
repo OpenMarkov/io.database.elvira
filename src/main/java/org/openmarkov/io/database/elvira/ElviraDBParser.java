@@ -37,7 +37,7 @@ import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.Map.Entry;
 
-public class ElviraDBParser extends antlr.LLkParser implements ElviraDBLexerTokenTypes {
+@SuppressWarnings("ALL") public class ElviraDBParser extends antlr.LLkParser implements ElviraDBLexerTokenTypes {
 
 	public static final String[] _tokenNames = { "<0>", "EOF", "<2>", "NULL_TREE_LOOKAHEAD", "QUOTATION", "DATABASE",
 			"WHITE", "REMARK", "COMMENT", "SEPARATOR", "IDENT", "STRING", "TRUE", "FALSE", "POINT", "LEFTP", "RIGHTP",

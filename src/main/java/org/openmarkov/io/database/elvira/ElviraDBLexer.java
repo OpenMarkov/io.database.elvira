@@ -20,7 +20,7 @@ import java.io.InputStream;
 import java.io.Reader;
 import java.util.Hashtable;
 
-public class ElviraDBLexer extends antlr.CharScanner implements ElviraDBLexerTokenTypes, TokenStream {
+@SuppressWarnings("ALL") public class ElviraDBLexer extends antlr.CharScanner implements ElviraDBLexerTokenTypes, TokenStream {
 	public static final BitSet _tokenSet_0 = new BitSet(mk_tokenSet_0());
 	public static final BitSet _tokenSet_1 = new BitSet(mk_tokenSet_1());
 	public static final BitSet _tokenSet_2 = new BitSet(mk_tokenSet_2());
