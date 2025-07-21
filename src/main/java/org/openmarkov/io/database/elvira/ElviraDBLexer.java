@@ -15,6 +15,7 @@ import antlr.Token;
 import antlr.TokenStream;
 
 import antlr.collections.impl.BitSet;
+import org.openmarkov.core.exception.UnreacheableException;
 
 import java.io.InputStream;
 import java.io.Reader;
@@ -1803,7 +1804,7 @@ import java.util.Hashtable;
             match("cases");
         } catch (CharStreamException e) {
 			//TODO: How to handle this exception, which wasn't originally used when using antlr-v4-runtime
-            throw new RuntimeException(e);
+            throw new UnreacheableException(e);
         }
         if (_createToken && _token == null && _ttype != Token.SKIP) {
 			_token = makeToken(_ttype);
