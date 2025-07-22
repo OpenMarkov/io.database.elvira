@@ -164,7 +164,7 @@ import java.util.Map.Entry;
 	 * @throws IOException if the file does not exist or the file format is not
 	 *                   correct.
 	 */
-	public CaseDatabase load(String fileName) throws IOException {
+	@Override public CaseDatabase load(String fileName) throws IOException {
 		ElviraDBParser parser;
 		FileInputStream fileStream = null;
 		LinkedHashMap<String, String> properties = new LinkedHashMap<String, String>();
@@ -198,7 +198,7 @@ import java.util.Map.Entry;
 	 * @param database <code>int[][]</code>
 	 * @throws IOException IOException
 	 */
-	public void save(String fileName, CaseDatabase database) throws IOException {
+	@Override public void save(String fileName, CaseDatabase database) throws IOException {
 		save(fileName, database.getCases(), database.getVariables());
 	}
 
