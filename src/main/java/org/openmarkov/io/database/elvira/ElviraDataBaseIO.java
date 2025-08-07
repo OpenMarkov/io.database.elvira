@@ -11,6 +11,7 @@ import antlr.RecognitionException;
 import antlr.TokenStreamException;
 //import org.antlr.v4.runtime.RecognitionException;
 //import antlr.TokenStreamException;
+import org.openmarkov.core.exception.ParsingSourceException;
 import org.openmarkov.core.io.database.CaseDatabase;
 import org.openmarkov.core.io.database.CaseDatabaseReader;
 import org.openmarkov.core.io.database.CaseDatabaseWriter;
@@ -164,11 +165,10 @@ import java.util.Map.Entry;
 	 * @throws IOException if the file does not exist or the file format is not
 	 *                   correct.
 	 */
-	@Override public CaseDatabase load(String fileName) throws IOException {
+	@Override public CaseDatabase load(String fileName) throws IOException, ParsingSourceException.CouldNotParseSourceException {
 		ElviraDBParser parser;
 		FileInputStream fileStream = null;
 		LinkedHashMap<String, String> properties = new LinkedHashMap<String, String>();
-
 		try {
 			fileStream = new FileInputStream(fileName);
 			parser = new ElviraDBParser(new ElviraDBLexer(fileStream));
@@ -179,13 +179,9 @@ import java.util.Map.Entry;
 						toString());
 			probNet.additionalProperties = properties;
 			return new CaseDatabase(probNet.getVariables(), parser.getCases());
-		} catch (RecognitionException e) {
-			e.printStackTrace();
-			throw new IOException("RecognitionException open DBFile: " + fileName);
-		} catch (TokenStreamException e) {
-			e.printStackTrace();
-			throw new IOException("TokenStreamException in file: " + fileName);
-		} finally {
+		} catch (TokenStreamException |RecognitionException e) {
+            throw new ParsingSourceException.CouldNotParseSourceException(e);
+        } finally {
 			if (fileStream != null) {
 				fileStream.close();
 			}
