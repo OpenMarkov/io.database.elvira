@@ -10,9 +10,6 @@
 package org.openmarkov.io.database.elvira;
 
 import antlr.*;
-import antlr.RecognitionException;
-import antlr.Token;
-import antlr.TokenStream;
 
 import antlr.collections.impl.BitSet;
 import org.openmarkov.core.exception.UnreacheableException;

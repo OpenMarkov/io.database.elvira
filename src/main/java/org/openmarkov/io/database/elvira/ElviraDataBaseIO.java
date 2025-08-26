@@ -45,7 +45,7 @@ import java.util.Map.Entry;
 	private HashMap<String, Object> ioNet;
 
 	/**
-	 * @param out       <code>PrintWriter</code>
+     * @param out       {@code PrintWriter}
 	 * @param variables
 	 */
 	private static void writeVariables(PrintWriter out, List<Variable> variables) {
@@ -109,8 +109,8 @@ import java.util.Map.Entry;
 	}
 
 	/**
-	 * @param out   <code>PrintWriter</code>
-	 * @param cases <code>int[][]</code> database cases
+     * @param out   {@code PrintWriter}
+     * @param cases {@code int[][]} database cases
 	 */
 	private static void writeRelation(PrintWriter out, int[][] cases) {
 
@@ -136,7 +136,7 @@ import java.util.Map.Entry;
 
 	/**
 	 * @param string with an integer or something else.
-	 * @return <code>true</code> if <code>string</code> contains an integer.
+     * @return {@code true} if {@code string} contains an integer.
 	 */
 	private static boolean isInteger(String string) {
 		try {
@@ -159,39 +159,33 @@ import java.util.Map.Entry;
 	 * Opens a database file (in '.dbc' format) and creates the associated
 	 * network
 	 *
-	 * @param fileName <code>String</code> with the name of the
+     * @param fileName {@code String} with the name of the
 	 *                 file where the network is saved.
-	 * @return <code>int[][]</code> matrix with the cases in the database.
+     * @return {@code int[][]} matrix with the cases in the database.
 	 * @throws IOException if the file does not exist or the file format is not
 	 *                   correct.
 	 */
 	@Override public CaseDatabase load(String fileName) throws IOException, ParsingSourceException.CouldNotParseSourceException {
 		ElviraDBParser parser;
-		FileInputStream fileStream = null;
-		LinkedHashMap<String, String> properties = new LinkedHashMap<String, String>();
-		try {
-			fileStream = new FileInputStream(fileName);
-			parser = new ElviraDBParser(new ElviraDBLexer(fileStream));
-			ioNet = parser.database();
-			ProbNet probNet = (ProbNet) ioNet.get("ProbNet");
-			for (Entry<String, Object> property : ioNet.entrySet())
-				properties.put(property.getKey(), property.getValue().
-						toString());
-			probNet.additionalProperties = properties;
-			return new CaseDatabase(probNet.getVariables(), parser.getCases());
-		} catch (TokenStreamException |RecognitionException e) {
+        LinkedHashMap<String, String> properties = new LinkedHashMap<String, String>();
+        try (FileInputStream fileStream = new FileInputStream(fileName)) {
+            parser = new ElviraDBParser(new ElviraDBLexer(fileStream));
+            ioNet = parser.database();
+            ProbNet probNet = (ProbNet) ioNet.get("ProbNet");
+            for (Entry<String, Object> property : ioNet.entrySet())
+                properties.put(property.getKey(), property.getValue().
+                                                          toString());
+            probNet.additionalProperties = properties;
+            return new CaseDatabase(probNet.getVariables(), parser.getCases());
+        } catch (TokenStreamException | RecognitionException e) {
             throw new ParsingSourceException.CouldNotParseSourceException(e);
-        } finally {
-			if (fileStream != null) {
-				fileStream.close();
-			}
-		}
+        }
 	}
 
 	/**
-	 * @param fileName We suppose that this <code>String</code> contains also
+     * @param fileName We suppose that this {@code String} contains also
 	 *                 the path
-	 * @param database <code>int[][]</code>
+     * @param database {@code int[][]}
 	 * @throws IOException IOException
 	 */
 	@Override public void save(String fileName, CaseDatabase database) throws IOException {
@@ -199,39 +193,37 @@ import java.util.Map.Entry;
 	}
 
 	/**
-	 * @param fileName  <code>String</code>
+     * @param fileName  {@code String}
 	 * @param variables variables
-	 * @param cases     <code>int[][]</code>
+     * @param cases     {@code int[][]}
 	 * @throws IOException IOException
 	 */
-	public void save(String fileName, int[][] cases, List<Variable> variables)
+    public static void save(String fileName, int[][] cases, List<Variable> variables)
 			throws IOException {
-		FileWriter writer;
-		PrintWriter out;
-		writer = new FileWriter(fileName);
-		out = new PrintWriter(writer);
+        FileWriter writer = new FileWriter(fileName);
+        PrintWriter out = new PrintWriter(writer);
 		save(out, variables, cases);
 		out.close();
 	}
 
 	/**
-	 * This method writes the <code>BayesNet</code> in a file
+     * This method writes the {@code BayesNet} in a file
 	 *
-	 * @param out       <code>PrintWriter</code>
+     * @param out       {@code PrintWriter}
 	 * @param variables
 	 * @param cases
 	 */
-	private void save(PrintWriter out, List<Variable> variables, int[][] cases) {
+    private static void save(PrintWriter out, List<Variable> variables, int[][] cases) {
 		writePreamble(out, new HashMap<String, String>(), cases.length);
 		writeVariables(out, variables);
 		writeRelation(out, cases);
 	}
 
 	/**
-	 * @param out     <code>PrintWriter</code>
-	 * @param infoNet <code>HashMap</code>
+     * @param out     {@code PrintWriter}
+     * @param infoNet {@code HashMap}
 	 */
-	private void writePreamble(PrintWriter out, HashMap<String, String> infoNet, int numCases) {
+    private static void writePreamble(PrintWriter out, HashMap<String, String> infoNet, int numCases) {
 		// preamble comment
 		out.println("//	   Network");
 		out.println("//	   Elvira format");
