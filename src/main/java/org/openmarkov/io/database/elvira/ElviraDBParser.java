@@ -1506,7 +1506,6 @@ import java.util.Map.Entry;
 					}
 					}
 				}
-
 				String[] statesNames = (String[]) infoNode.get("NodeStates");
 				State[] states = new State[statesNames.length];
 				int i = 0;
