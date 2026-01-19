@@ -11,6 +11,7 @@ import antlr.RecognitionException;
 import antlr.TokenStreamException;
 //import org.antlr.v4.runtime.RecognitionException;
 //import antlr.TokenStreamException;
+import org.jetbrains.annotations.NotNull;
 import org.openmarkov.core.exception.ParsingSourceException;
 import org.openmarkov.core.io.database.CaseDatabase;
 import org.openmarkov.core.io.database.CaseDatabaseReader;
@@ -20,10 +21,7 @@ import org.openmarkov.core.model.network.ProbNet;
 import org.openmarkov.core.model.network.Variable;
 import org.openmarkov.core.model.network.VariableType;
 
-import java.io.FileInputStream;
-import java.io.FileWriter;
-import java.io.IOException;
-import java.io.PrintWriter;
+import java.io.*;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -159,16 +157,14 @@ import java.util.Map.Entry;
 	 * Opens a database file (in '.dbc' format) and creates the associated
 	 * network
 	 *
-     * @param fileName {@code String} with the name of the
-	 *                 file where the network is saved.
      * @return {@code int[][]} matrix with the cases in the database.
 	 * @throws IOException if the file does not exist or the file format is not
 	 *                   correct.
 	 */
-	@Override public CaseDatabase load(String fileName) throws IOException, ParsingSourceException.CouldNotParseSourceException {
+	@Override public @NotNull CaseDatabase load(File file) throws IOException, ParsingSourceException.CouldNotParseSourceException {
 		ElviraDBParser parser;
         LinkedHashMap<String, String> properties = new LinkedHashMap<String, String>();
-        try (FileInputStream fileStream = new FileInputStream(fileName)) {
+        try (FileInputStream fileStream = new FileInputStream(file)) {
             parser = new ElviraDBParser(new ElviraDBLexer(fileStream));
             ioNet = parser.database();
             ProbNet probNet = (ProbNet) ioNet.get("ProbNet");
@@ -181,26 +177,19 @@ import java.util.Map.Entry;
             throw new ParsingSourceException.CouldNotParseSourceException(e);
         }
 	}
-
-	/**
-     * @param fileName We suppose that this {@code String} contains also
-	 *                 the path
-     * @param database {@code int[][]}
-	 * @throws IOException IOException
-	 */
-	@Override public void save(String fileName, CaseDatabase database) throws IOException {
-		save(fileName, database.getCases(), database.getVariables());
+ 
+	@Override public void save(File file, CaseDatabase database) throws IOException {
+		save(file, database.getCases(), database.getVariables());
 	}
 
 	/**
-     * @param fileName  {@code String}
 	 * @param variables variables
      * @param cases     {@code int[][]}
 	 * @throws IOException IOException
 	 */
-    public static void save(String fileName, int[][] cases, List<Variable> variables)
+    public static void save(File file, int[][] cases, List<Variable> variables)
 			throws IOException {
-        FileWriter writer = new FileWriter(fileName);
+        FileWriter writer = new FileWriter(file);
         PrintWriter out = new PrintWriter(writer);
 		save(out, variables, cases);
 		out.close();
