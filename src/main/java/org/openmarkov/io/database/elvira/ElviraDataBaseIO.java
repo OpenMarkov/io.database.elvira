@@ -37,8 +37,8 @@ import java.util.Map.Entry;
  * @version 1.0
  * @since OpenMarkov 1.0
  */
-@CaseDatabaseFormat(extension = "dbc", name = "ElviraDB") public class ElviraDataBaseIO
-		implements CaseDatabaseReader, CaseDatabaseWriter {
+@CaseDatabaseFormat(extension = "dbc", name = "ElviraDB")
+public class ElviraDataBaseIO implements CaseDatabaseReader, CaseDatabaseWriter {
 
 	private HashMap<String, Object> ioNet;
 
