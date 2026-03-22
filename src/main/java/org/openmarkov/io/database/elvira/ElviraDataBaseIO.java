@@ -171,7 +171,7 @@ public class ElviraDataBaseIO implements CaseDatabaseReader, CaseDatabaseWriter 
             for (Entry<String, Object> property : ioNet.entrySet())
                 properties.put(property.getKey(), property.getValue().
                                                           toString());
-            probNet.additionalProperties = properties;
+            probNet.setAdditionalProperties(properties);
             return new CaseDatabase(probNet.getVariables(), parser.getCases());
         } catch (TokenStreamException | RecognitionException e) {
             throw new ParsingSourceException.CouldNotParseSourceException(e);

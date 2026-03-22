@@ -323,7 +323,7 @@ import java.util.Map.Entry;
 			/* Copy additionalProperties */
 			for (Entry<String, Object> property : infoNode.entrySet())
 				properties.put(property.getKey(), property.getValue().toString());
-			node.additionalProperties = properties;
+			node.setAdditionalProperties(properties);
 		} catch (Exception e) {
 			System.err.println(e.getMessage());
 			e.printStackTrace();
@@ -1533,7 +1533,7 @@ import java.util.Map.Entry;
 				LinkedHashMap<String, String> properties = new LinkedHashMap<String, String>();
 				for (Entry<String, Object> property : infoNode.entrySet())
 					properties.put(property.getKey(), property.getValue().toString());
-				node.additionalProperties = properties;
+				node.setAdditionalProperties(properties);
 
 				node_AST = (AST) currentAST.root;
 			} else if ((LA(1) == NODE) && (LA(2) == STRING)) {
@@ -1620,7 +1620,7 @@ import java.util.Map.Entry;
 				LinkedHashMap<String, String> properties = new LinkedHashMap<String, String>();
 				for (Entry<String, Object> property : infoNode.entrySet())
 					properties.put(property.getKey(), property.getValue().toString());
-				node.additionalProperties = properties;
+				node.setAdditionalProperties(properties);
 
 				node_AST = (AST) currentAST.root;
 			} else if ((LA(1) == NODE) && (LA(2) == VARIABLE) && (LA(3) == IDENT)) {
@@ -1712,7 +1712,7 @@ import java.util.Map.Entry;
 				LinkedHashMap<String, String> properties = new LinkedHashMap<String, String>();
 				for (Entry<String, Object> property : infoNode.entrySet())
 					properties.put(property.getKey(), property.getValue().toString());
-				node.additionalProperties = properties;
+				node.setAdditionalProperties(properties);
 
 				node_AST = (AST) currentAST.root;
 			} else if ((LA(1) == NODE) && (LA(2) == VARIABLE) && (LA(3) == STRING)) {
@@ -1804,7 +1804,7 @@ import java.util.Map.Entry;
 				LinkedHashMap<String, String> properties = new LinkedHashMap<String, String>();
 				for (Entry<String, Object> property : infoNode.entrySet())
 					properties.put(property.getKey(), property.getValue().toString());
-				node.additionalProperties = properties;
+				node.setAdditionalProperties(properties);
 
 				node_AST = (AST) currentAST.root;
 			} else {
