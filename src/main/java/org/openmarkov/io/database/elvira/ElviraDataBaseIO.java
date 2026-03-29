@@ -43,8 +43,10 @@ public class ElviraDataBaseIO implements CaseDatabaseReader, CaseDatabaseWriter 
 	private HashMap<String, Object> ioNet;
 
 	/**
-     * @param out       {@code PrintWriter}
-	 * @param variables
+	 * Writes the variable declarations section of the Elvira database file.
+	 *
+	 * @param out       the writer to output to
+	 * @param variables the list of variables to write
 	 */
 	private static void writeVariables(PrintWriter out, List<Variable> variables) {
 		// write coment
@@ -107,8 +109,10 @@ public class ElviraDataBaseIO implements CaseDatabaseReader, CaseDatabaseWriter 
 	}
 
 	/**
-     * @param out   {@code PrintWriter}
-     * @param cases {@code int[][]} database cases
+	 * Writes the relation section containing all database cases.
+	 *
+	 * @param out   the writer to output to
+	 * @param cases the case data matrix to write
 	 */
 	private static void writeRelation(PrintWriter out, int[][] cases) {
 
@@ -133,8 +137,10 @@ public class ElviraDataBaseIO implements CaseDatabaseReader, CaseDatabaseWriter 
 	}
 
 	/**
-	 * @param string with an integer or something else.
-     * @return {@code true} if {@code string} contains an integer.
+	 * Tests whether the given string represents a valid integer.
+	 *
+	 * @param string the string to test
+	 * @return {@code true} if {@code string} contains an integer
 	 */
 	private static boolean isInteger(String string) {
 		try {
@@ -178,14 +184,24 @@ public class ElviraDataBaseIO implements CaseDatabaseReader, CaseDatabaseWriter 
         }
 	}
  
+	/**
+	 * Saves a case database to a file in Elvira DBC format.
+	 *
+	 * @param file     the output file
+	 * @param database the case database to save
+	 * @throws IOException if writing to the file fails
+	 */
 	@Override public void save(File file, CaseDatabase database) throws IOException {
 		save(file, database.getCases(), database.getVariables());
 	}
 
 	/**
-	 * @param variables variables
-     * @param cases     {@code int[][]}
-	 * @throws IOException IOException
+	 * Saves case data and variables to a file in Elvira DBC format.
+	 *
+	 * @param file      the output file
+	 * @param cases     the case data matrix
+	 * @param variables the list of variables in the database
+	 * @throws IOException if writing to the file fails
 	 */
     public static void save(File file, int[][] cases, List<Variable> variables)
 			throws IOException {
@@ -196,11 +212,11 @@ public class ElviraDataBaseIO implements CaseDatabaseReader, CaseDatabaseWriter 
 	}
 
 	/**
-     * This method writes the {@code BayesNet} in a file
+	 * Writes a complete Elvira database file (preamble, variables, and relation).
 	 *
-     * @param out       {@code PrintWriter}
-	 * @param variables
-	 * @param cases
+	 * @param out       the writer to output to
+	 * @param variables the list of variables
+	 * @param cases     the case data matrix
 	 */
     private static void save(PrintWriter out, List<Variable> variables, int[][] cases) {
 		writePreamble(out, new HashMap<String, String>(), cases.length);
