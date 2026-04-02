@@ -44,7 +44,7 @@ public class ElviraDataBaseIO implements CaseDatabaseReader, CaseDatabaseWriter 
 
 	/**
      * @param out       {@code PrintWriter}
-	 * @param variables
+	 * @param variables the variables
 	 */
 	private static void writeVariables(PrintWriter out, List<Variable> variables) {
 		// write coment
@@ -199,8 +199,8 @@ public class ElviraDataBaseIO implements CaseDatabaseReader, CaseDatabaseWriter 
      * This method writes the {@code BayesNet} in a file
 	 *
      * @param out       {@code PrintWriter}
-	 * @param variables
-	 * @param cases
+	 * @param variables the variables
+	 * @param cases the cases
 	 */
     private static void save(PrintWriter out, List<Variable> variables, int[][] cases) {
 		writePreamble(out, new HashMap<String, String>(), cases.length);
